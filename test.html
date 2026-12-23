@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101921"><link rel="icon" href="data:,"><title>未来世界 · Maya 学生作品交互测试</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101921;color:#f3f7fc;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;overflow:hidden;height:100vh;height:100dvh;display:flex;flex-direction:column;--a:#88e5db;--muted:#9bafbe}button{border:none;cursor:pointer;font:inherit;color:inherit;background:none;white-space:nowrap;padding:0;touch-action:manipulation}button:active{opacity:.65}button:focus-visible{outline:2px solid white}button:disabled{opacity:.45}header,.row,.bar,nav,.flex{display:flex;align-items:center;justify-content:space-between}header{border-bottom:1px solid #34444e;padding:calc(14px + env(safe-area-inset-top)) 5% 14px;background:#101921}.brand{font-size:16px;font-weight:650;letter-spacing:2px}.brand:before{content:"";display:inline-block;width:17px;height:16px;vertical-align:-2px;transform:skew(-20deg);background:repeating-linear-gradient(90deg,var(--a) 0 4px,transparent 4px 6px);margin-right:11px}.mono,.no{font:12px/1.5 Consolas,monospace;letter-spacing:1px;color:var(--a)}#help{font-size:13px;color:#c3d2dd;min-height:28px;padding:0 5px}
+main{flex:1;min-height:0;position:relative;background:radial-gradient(ellipse at 50% 53%,#425360 0%,#223441 46%,#12212d 84%);isolation:isolate}
+main:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#cde9ff08 1px,transparent 1px),linear-gradient(90deg,#cde9ff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(transparent,#000 60%,transparent);pointer-events:none}canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+.info{position:absolute;top:5%;left:5%;right:5%;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;text-shadow:0 1px 8px #12212d}.info h1{font-size:clamp(21px,4vw,35px);line-height:1.25;letter-spacing:.05em;margin:5px 0}.meta{font-size:12px;color:#c3d4df}#time{font:12px/1.7 Consolas,monospace;text-align:right;color:#c1d3de}.modes{display:flex;justify-content:center;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#0d1821e6;padding:4px;border-radius:11px;border:1px solid #ffffff24}.modes button{border-radius:7px;padding:8px 17px;font-size:13px;color:#cbdde5}button.on{background:var(--a);color:#13242a}.action{position:absolute;right:5%;bottom:15px;display:flex;gap:6px}.action button{padding:10px;background:#0e1c27bd;border:1px solid #627580;border-radius:8px}.action button.on{border-color:var(--a);color:var(--a)}
+.bar{width:min(100%,730px);margin:0 auto;padding:8px 4%;gap:6px;color:#c7d8e4}.bar button{font-size:13px;padding:9px 8px;border-radius:8px;flex:1}.bar button.on{background:#213e45;color:var(--a)}.bar button:last-child{background:#23323e}
+nav{border-top:1px solid #293c49;justify-content:center;gap:10px;padding:14px 4% max(14px,env(safe-area-inset-bottom))}nav button{padding:12px 14px;max-width:225px;flex:1;text-align:left;border:1px solid #334653;border-radius:10px;color:#c0d0dd}nav b{display:block;font-size:15px;letter-spacing:.04em;margin:4px 0}nav span{font:12px/1.3 Consolas,monospace;color:#93aabb}nav .current{background:#183139;border-color:#77cfc8;color:white}.current span{color:var(--a)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;z-index:2;background:#142330e8}#loading>div{width:min(72%,320px);text-align:center}progress{width:100%;height:6px;accent-color:var(--a);display:block;margin:16px 0}#retry{border:1px solid var(--a);padding:8px 19px;border-radius:10px;margin-top:10px}dialog{border:1px solid #57747f;color:white;background:#172631;border-radius:18px;width:min(90%,380px);padding:22px;line-height:1.85}dialog p{color:#c1d2dc;font-size:14px}dialog::backdrop{background:#030a10bd}dialog button{color:var(--a);padding:6px 10px}dialog a{color:var(--a)}[hidden]{display:none!important}
+@media(max-width:750px){.modes{left:4%;transform:none}.modes button{padding:8px 13px}.action{right:4%}.action button{font-size:13px;padding:11px 13px}nav{gap:7px;padding-top:12px}nav button{padding:10px 11px}nav b{font-size:14px}.bar button{padding:9px 5px}.bar{gap:2px}header{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px}.info{top:20px}}
+@media(max-width:360px){.modes button{padding:7px 9px}.action button{padding:10px 8px}nav button{padding:8px}nav b{font-size:13px}.bar button{font-size:12px}}
+@media(max-height:510px) and (orientation:landscape){header{position:absolute;right:6px;top:4px;z-index:4;border:none;background:none}.brand{display:none}main{margin-right:130px}.info{left:3%;top:10px}.info h1{font-size:19px}.meta{display:none}.modes{left:3%;transform:none;bottom:5px}.modes button{padding:5px 10px}.action{bottom:5px;right:3%}.action button{padding:8px}.bar{margin:0;width:calc(100% - 130px);padding:1px 4%}nav{position:absolute;right:0;top:40px;width:130px;bottom:0;flex-direction:column;gap:5px;padding:5px 8px;border:none}nav button{width:100%;padding:4px 10px}nav b{font-size:13px;display:inline-block;margin-left:5px}nav span:last-child{display:block}}
+</style></head><body>
+<header><div class="brand">未来世界　<span class="mono">MAYA / 26</span></div><button id="help">操作说明　?</button></header>
+<main><canvas aria-label="拖动旋转，双指缩放"></canvas><div class="info"><div><div class="no" id="number"></div><h1 id="name"></h1><div class="meta" id="meta"></div></div><div id="time"></div></div>
+<div class="modes"><button class="on" id="base">原材质</button><button>白模</button><button>线框</button></div><div class="action"><button id="spin" hidden>推进器动画</button></div>
+<div id="loading"><div><strong id="hint">正在准备三维视窗</strong><progress id="progress"></progress><div class="meta" id="detail">首次访问需加载三维资源</div><button hidden id="retry">重试</button></div></div>
+</main>
+<div class="bar"><button id="auto">自动环绕</button><button id="front">正视</button><button id="side">侧视</button><button id="top">俯视</button><button id="reset">↺ 复位</button></div>
+<nav aria-label="切换作品"></nav>
+<dialog id="guide"><div class="flex"><b>三维交互测试</b><button id="close">关闭 ×</button></div>
+<p>单指拖动旋转，双指捏合缩放，双指拖动平移。电脑可用左键环绕、滚轮缩放和右键平移。点击「复位」恢复初始视角。</p>
+<p>下方可切换三件学生作品。右上角显示三角面数和本次加载至首帧的耗时，再次打开可能使用缓存。</p>
+<p>模型来自 Maya 提交工程。巡检车保留场景灰材质，潜艇按工程附带的网格数据恢复 UV，可播放推进器动画。网页实时材质与原渲染图有差异，线框显示导出后的三角网格。</p><a href="./index.html">查看原教学示例 ↗</a></dialog>
+<script>
+const $=id=>document.getElementById(id);
+$('help').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close();
+$('retry').onclick=()=>location.reload();
+function fail(e){$('loading').hidden=false;$('hint').textContent='暂时无法显示模型';$('detail').textContent=e.message||'请检查网络后重试';$('progress').hidden=true;$('retry').hidden=false}
+</script>
+<script src="./three.js" onerror="fail(Error('渲染程序下载失败，请检查网络。'))"></script>
+<script>
+const works=[
+['rover','履带巡检车','巡检车','场景灰模',994352,[.87,.58,1.45]],
+['box','重型补给箱','补给箱','贴图材质',1663054,[.94,.65,1.5]],
+['sub','深海勘探潜艇','潜艇','贴图复原版',8332169,[.86,1.02,1.49]]];
+let key=new URLSearchParams(location.search).get('m'),work=works.find(w=>w[0]===key)||works[0];
+works.forEach((w,i)=>{let b=document.createElement('button');b.innerHTML='<span>0'+(i+1)+'</span> <b>'+w[2]+'</b><span>'+(w[4]/1e6).toFixed(2)+' MB</span>';b.onclick=()=>{if(w!==work)location.replace('?m='+w[0])};if(w===work)b.className='current';document.querySelector('nav').append(b)});
+$('number').textContent='0'+(works.indexOf(work)+1)+'   /   03';$('name').textContent=work[1];document.title=work[1]+' · 未来世界｜Maya 学生作品测试';$('meta').textContent=work[3]+'　·　单指旋转，双指缩放';$('base').textContent=work[0]==='rover'?'灰模':'材质';
+async function download(){
+ $('hint').textContent='正在加载'+work[1];let res=await fetch('./'+work[0]+'.bin');
+ if(!res.ok)throw Error('模型请求失败 · HTTP '+res.status);
+ let a=new Uint8Array(work[4]),i=0;
+ if(res.body&&res.body.getReader){const reader=res.body.getReader();while(true){let {done,value}=await reader.read();if(done)break;a.set(value,i);i+=value.length;$('progress').value=i/a.length;$('detail').textContent=(i/1e6).toFixed(2)+' / '+(a.length/1e6).toFixed(2)+' MB'}}
+ else a=new Uint8Array(await res.arrayBuffer());
+ $('hint').textContent='正在解析模型与材质';$('detail').textContent='准备三维视窗';
+ if(!window.DecompressionStream)throw Error('当前浏览器不支持解压，请使用新版微信或系统浏览器打开。');
+ return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+}
+async function run(){
+ const t0=0,{THREE:T,OrbitControls,RoomEnvironment}=AtlasThree;
+ const canvas=document.querySelector('canvas'),scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.025,100);
+ const r=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+ r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.87;r.setPixelRatio(Math.min(devicePixelRatio||1,1.65));
+ const controls=new OrbitControls(cam,canvas);controls.enableDamping=true;controls.dampingFactor=.1;controls.minDistance=.42;controls.maxDistance=18;controls.autoRotateSpeed=1.15;
+ let raw=await download(),h=new DataView(raw),jl=h.getUint32(12,true),bin=jl+28;
+ if(h.getUint32(0,true)!==0x46546c67||h.getUint32(8,true)!==raw.byteLength)throw Error('模型文件不完整，请刷新重试。')
+ const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,20,jl)));
+ function att(i){const ac=doc.accessors[i],v=doc.bufferViews[ac.bufferView],size={SCALAR:1,VEC3:3,VEC2:2,VEC4:4}[ac.type],type={5125:Uint32Array,5123:Uint16Array,5126:Float32Array}[ac.componentType];return new T.BufferAttribute(new type(raw,bin+v.byteOffset,ac.count*size),size)}
+ const textures=await Promise.all((doc.images||[]).map(async img=>{const v=doc.bufferViews[img.bufferView],url=URL.createObjectURL(new Blob([new Uint8Array(raw,bin+v.byteOffset,v.byteLength)],{type:img.mimeType}));
+ try{const t=await new T.TextureLoader().loadAsync(url);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=2;return t}finally{URL.revokeObjectURL(url)}}))
+ const mats=doc.materials.map(m=>{let p=m.pbrMetallicRoughness,trans=m.alphaMode==='BLEND';return new T.MeshStandardMaterial({color:new T.Color().fromArray(p.baseColorFactor||[1,1,1]),map:p.baseColorTexture?textures[p.baseColorTexture.index]:null,metalness:p.metallicFactor,roughness:p.roughnessFactor,side:T.DoubleSide,transparent:trans,depthWrite:!trans,polygonOffset:trans,polygonOffsetFactor:-1})})
+ let parts=[],tri=0,groups=doc.nodes.map(n=>{let o=new T.Group();if(n.translation)o.position.fromArray(n.translation);for(let p of doc.meshes[n.mesh].primitives){
+ const geo=new T.BufferGeometry();for(let [label,idx] of Object.entries(p.attributes))geo.setAttribute({POSITION:'position',NORMAL:'normal',TEXCOORD_0:'uv'}[label],att(idx));geo.setIndex(att(p.indices));tri+=geo.index.count/3;
+ let mesh=new T.Mesh(geo,mats[p.material]);mesh.userData.mat=mesh.material;parts.push(mesh);o.add(mesh)}scene.add(o);return o})
+ const clip=doc.animations?.[0];let tracks=clip?clip.channels.map(ch=>{let s=clip.samplers[ch.sampler];return {obj:groups[ch.target.node],values:att(s.output).array,times:att(s.input).array}}):[];
+ let env=new RoomEnvironment(),gen=new T.PMREMGenerator(r);scene.environment=gen.fromScene(env,.04, .1,100).texture;env.dispose();gen.dispose();scene.environmentIntensity=.36;
+ scene.add(new T.HemisphereLight(0xe9f7ff,0xb3b9bc,.46));
+ function sun(x,y,z,c,s){let l=new T.DirectionalLight(c,s);l.position.set(x,y,z);scene.add(l)}
+ sun(4,6,3,0xfff4e5,1.17);sun(-4,3,-4,0xc1eaff,1.35);
+ const white=new T.MeshStandardMaterial({color:0xe9f2f5,roughness:.65,side:T.DoubleSide}),wire=new T.MeshBasicMaterial({color:0x8de5d8,wireframe:true});
+ let play=false,angle=0,prev=0,queued=false;
+ function tick(ts){queued=false;const dt=Math.min(.08,(ts-prev)/1000);prev=ts;
+ if(play){angle+=dt;for(let t of tracks){let x=angle%t.times[t.times.length-1],i=0;while(t.times[i+1]<=x)i++;t.obj.quaternion.fromArray(t.values,i*4).slerp(new T.Quaternion().fromArray(t.values,(i+1)*4),(x-t.times[i])/(t.times[i+1]-t.times[i]))}}
+ let changed=controls.update(dt);r.render(scene,cam);if(controls.autoRotate||changed||play)paint()}
+ function paint(){if(!queued){queued=true;requestAnimationFrame(tick)}}
+ controls.addEventListener('change',paint);
+ function mode(i){document.querySelectorAll('.modes button').forEach((b,k)=>b.classList.toggle('on',k===i));parts.forEach(p=>{p.material=[p.userData.mat,white,wire][i];p.visible=!i||!p.userData.mat.transparent});paint()}
+ document.querySelectorAll('.modes button').forEach((b,i)=>b.onclick=()=>mode(i))
+ $('spin').hidden=!clip;$('spin').onclick=()=>{play=!play;$('spin').textContent=play?'暂停动画':'推进器动画';$('spin').classList.toggle('on',play);paint()}
+ function orbit(on){controls.autoRotate=on;$('auto').textContent=on?'暂停环绕':'自动环绕';$('auto').classList.toggle('on',on);paint()}
+ $('auto').onclick=()=>orbit(!controls.autoRotate)
+ const preset={front:[0,0,1],side:[1,0,0],top:[0,1,.0001],reset:work[5]};
+
+ function view(id){orbit(false);controls.target.set(0,0,0);cam.position.set(...preset[id]).normalize();cam.lookAt(0,0,0);cam.updateMatrixWorld();
+ let d=0,fy=Math.tan(cam.fov*Math.PI/360),fx=fy*cam.aspect;
+ const v=new T.Vector3(),inv=cam.quaternion.clone().invert();
+ for(let obj of parts){let pos=obj.geometry.attributes.position;for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).add(obj.parent.position).applyQuaternion(inv);d=Math.max(d,v.z+Math.abs(v.x)/fx/.88,v.z+Math.abs(v.y)/fy/.66)}}
+ cam.position.multiplyScalar(d);controls.update();paint()}
+ Object.keys(preset).forEach(id=>$(id).onclick=()=>{if(id==='reset'){if(play)$('spin').click();angle=0;tracks.forEach(t=>t.obj.quaternion.identity());mode(0)}view(id)});
+ function size(){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();view('reset')}
+ window.addEventListener('resize',size);size();r.render(scene,cam);
+ $('loading').hidden=true;$('time').innerHTML=tri.toLocaleString('en-US')+' 面<br>'+((performance.now()-t0)/1000).toFixed(2)+' s';
+}
+if(window.AtlasThree)run().catch(e=>{console.error(e);fail(e)})
+</script></body></html>
